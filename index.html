@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.Shaw Fitness Nexus | FitCure & MuscleX</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Orbitron (Futuristic Display) and Rajdhani (Clean Body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Config for Custom Colors/Fonts -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        orbitron: ['Orbitron', 'sans-serif'],
+                        rajdhani: ['Rajdhani', 'sans-serif'],
+                    },
+                    colors: {
+                        techBlue: '#0ea5e9',
+                        techPurple: '#8b5cf6',
+                        techCyan: '#06b6d4',
+                        darkText: '#0f172a',
+                        lightText: '#475569',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Light Futuristic Theme Styles */
+        body {
+            font-family: 'Rajdhani', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #0f172a;
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Light Glassmorphism Panels */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        /* High-tech Gradient Text */
+        .text-gradient {
+            background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Sleek Button */
+        .btn-modern {
+            position: relative;
+            background: linear-gradient(135deg, #0ea5e9, #8b5cf6);
+            color: white;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            z-index: 1;
+            box-shadow: 0 10px 20px rgba(14, 165, 233, 0.2);
+        }
+        .btn-modern::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #8b5cf6, #0ea5e9);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+        .btn-modern:hover::before {
+            opacity: 1;
+        }
+        .btn-modern:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 25px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Hero Background Grid - Light Mode */
+        .hero-bg {
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(14, 165, 233, 0.1), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.1), transparent 25%),
+                linear-gradient(rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+            background-position: center center;
+        }
+
+        /* Initial Loader Screen */
+        #loader-screen {
+            position: fixed;
+            inset: 0;
+            background: #f8fafc;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease-out, visibility 0.8s ease-out;
+        }
+        .loader-ring {
+            width: 80px; height: 80px;
+            border: 3px solid rgba(14, 165, 233, 0.1);
+            border-top-color: #0ea5e9;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+
+        /* Scroll Reveal Animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-delay-1 { transition-delay: 0.1s; }
+        .reveal-delay-2 { transition-delay: 0.2s; }
+        .reveal-delay-3 { transition-delay: 0.3s; }
+
+        /* Toast Animation */
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+        .toast-enter {
+            animation: slideInRight 0.3s forwards;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-techBlue selection:text-white">
+
+    <!-- Initial Loader -->
+    <div id="loader-screen">
+        <div class="loader-ring mb-6"></div>
+        <div class="font-orbitron font-bold text-techBlue tracking-[0.3em] uppercase animate-pulse">Initializing Nexus</div>
+        <div class="w-48 h-1 bg-gray-200 rounded-full mt-4 overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-techBlue to-techPurple w-0" id="loader-bar"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer group" onclick="window.scrollTo(0,0)">
+                    <i data-lucide="hexagon" class="text-techBlue h-8 w-8 group-hover:rotate-90 transition-transform duration-500"></i>
+                    <span class="font-orbitron font-bold text-xl tracking-wider text-darkText">
+                        S.SHAW <span class="text-techBlue">NEXUS</span>
+                    </span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#gyms" class="hover:text-techBlue px-3 py-2 rounded-md text-sm font-bold uppercase tracking-widest text-lightText transition-colors duration-300 relative group">
+                            Hubs
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-techBlue transition-all group-hover:w-full"></span>
+                        </a>
+                        <a href="#memberships" class="hover:text-techBlue px-3 py-2 rounded-md text-sm font-bold uppercase tracking-widest text-lightText transition-colors duration-300 relative group">
+                            Memberships
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-techBlue transition-all group-hover:w-full"></span>
+                        </a>
+                        <a href="#store" class="hover:text-techBlue px-3 py-2 rounded-md text-sm font-bold uppercase tracking-widest text-lightText transition-colors duration-300 relative group">
+                            Equip Store
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-techBlue transition-all group-hover:w-full"></span>
+                        </a>
+                        <a href="#founder" class="hover:text-techBlue px-3 py-2 rounded-md text-sm font-bold uppercase tracking-widest text-lightText transition-colors duration-300 relative group">
+                            Founder
+                            <span class="absolute -bottom-1 left-0 w-0 h-0.5 bg-techBlue transition-all group-hover:w-full"></span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Cart & Mobile Toggle -->
+                <div class="flex items-center gap-4">
+                    <button class="relative p-2 text-darkText hover:text-techBlue transition-colors hover:scale-110 transform" onclick="toggleCartModal()">
+                        <i data-lucide="shopping-cart" class="h-6 w-6"></i>
+                        <span id="cart-count" class="absolute top-0 right-0 bg-techPurple text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center transform translate-x-1/4 -translate-y-1/4 shadow-md">0</span>
+                    </button>
+                    <div class="-mr-2 flex md:hidden">
+                        <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-darkText hover:text-techBlue hover:bg-gray-100 focus:outline-none">
+                            <i data-lucide="menu" class="h-6 w-6" id="menu-icon"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div class="md:hidden hidden bg-white/95 backdrop-blur-md border-t border-gray-200" id="mobile-menu">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#gyms" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-bold text-darkText hover:text-techBlue hover:bg-gray-50 uppercase tracking-widest">Hubs</a>
+                <a href="#memberships" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-bold text-darkText hover:text-techBlue hover:bg-gray-50 uppercase tracking-widest">Memberships</a>
+                <a href="#store" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-bold text-darkText hover:text-techBlue hover:bg-gray-50 uppercase tracking-widest">Equip Store</a>
+                <a href="#founder" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-md text-base font-bold text-darkText hover:text-techBlue hover:bg-gray-50 uppercase tracking-widest">Founder</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center hero-bg overflow-hidden pt-20">
+        <!-- Abstract glowing orb -->
+        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-white rounded-full blur-[100px] pointer-events-none opacity-60"></div>
+        
+        <div class="relative z-10 text-center px-4 max-w-5xl mx-auto reveal">
+            <div class="inline-block mb-6 px-4 py-1 rounded-full border border-techBlue/30 bg-white/50 backdrop-blur-sm text-techBlue font-orbitron font-bold tracking-[0.2em] uppercase text-xs md:text-sm shadow-sm">
+                Next-Gen Fitness Infrastructure
+            </div>
+            <h1 class="text-5xl md:text-7xl lg:text-8xl font-orbitron font-black text-darkText mb-6 leading-tight">
+                ELEVATE YOUR <br/> <span class="text-gradient">EXISTENCE</span>
+            </h1>
+            <p class="text-lg md:text-xl text-lightText mb-10 font-rajdhani max-w-2xl mx-auto font-medium">
+                Step into the clinical precision of physical evolution. Explore our state-of-the-art hubs, <strong>FitCure</strong> and <strong>MuscleX</strong>, and equip yourself with hyper-advanced training gear.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                <a href="#memberships" class="btn-modern font-orbitron font-bold py-4 px-10 rounded-xl text-lg flex items-center justify-center gap-2 group">
+                    Initialize Core <i data-lucide="zap" class="w-5 h-5 group-hover:scale-125 transition-transform"></i>
+                </a>
+                <a href="#store" class="glass-panel text-darkText hover:text-techBlue font-orbitron font-bold py-4 px-10 rounded-xl text-lg border border-gray-300 hover:border-techBlue transition-all duration-300 flex items-center justify-center gap-2 group shadow-sm">
+                    Access Armory <i data-lucide="shopping-bag" class="w-5 h-5 group-hover:scale-125 transition-transform"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gym Locations (Our Hubs) -->
+    <section id="gyms" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-orbitron font-bold text-darkText mb-4">OUR <span class="text-techBlue">HUBS</span></h2>
+                <div class="h-1 w-24 bg-gradient-to-r from-techBlue to-techPurple mx-auto rounded-full"></div>
+                <p class="mt-4 text-lightText max-w-2xl mx-auto text-lg font-medium">Two distinct clinical environments. One ultimate goal: Total Optimization.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+                <!-- FitCure Card -->
+                <div class="glass-panel rounded-2xl p-8 border border-white hover:border-blue-200 transition-all duration-500 group relative overflow-hidden reveal reveal-delay-1 hover:shadow-xl hover:-translate-y-2">
+                    <div class="absolute top-0 right-0 w-40 h-40 bg-blue-100 rounded-full blur-[50px] group-hover:bg-blue-200 transition-all"></div>
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <div class="p-4 bg-white rounded-xl shadow-sm border border-blue-50 text-techBlue group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="activity" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-3xl font-orbitron font-bold text-darkText">FitCure</h3>
+                    </div>
+                    <p class="text-lightText mb-6 text-lg leading-relaxed relative z-10">
+                        The ultimate sanctuary for functional aesthetics and recovery. Designed with biomechanic precision, FitCure blends intense hyper-training with cryogenic recovery zones and neuro-muscular therapy pods.
+                    </p>
+                    <ul class="space-y-3 mb-8 text-slate-600 font-medium relative z-10">
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-techBlue"></i> Bio-metric Tracking Systems</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-techBlue"></i> Cryo & Infra-red Recovery</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-techBlue"></i> AI-Assisted Nutrition Labs</li>
+                    </ul>
+                    <a href="#memberships" class="inline-flex items-center gap-2 text-techBlue hover:text-techPurple font-orbitron font-bold uppercase tracking-wider transition-colors relative z-10 group-hover:gap-3">
+                        Join Protocol <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+
+                <!-- MuscleX Card -->
+                <div class="glass-panel rounded-2xl p-8 border border-white hover:border-purple-200 transition-all duration-500 group relative overflow-hidden reveal reveal-delay-2 hover:shadow-xl hover:-translate-y-2">
+                    <div class="absolute top-0 left-0 w-40 h-40 bg-purple-100 rounded-full blur-[50px] group-hover:bg-purple-200 transition-all"></div>
+                    <div class="flex items-center gap-4 mb-6 relative z-10">
+                        <div class="p-4 bg-white rounded-xl shadow-sm border border-purple-50 text-techPurple group-hover:scale-110 transition-transform duration-300">
+                            <i data-lucide="dumbbell" class="w-8 h-8"></i>
+                        </div>
+                        <h3 class="text-3xl font-orbitron font-bold text-darkText">MuscleX</h3>
+                    </div>
+                    <p class="text-lightText mb-6 text-lg leading-relaxed relative z-10">
+                        Raw kinetic energy meets industrial cybernetics. MuscleX is the proving ground for heavy lifters and power athletes. Forged in precision alloys, enhanced by magnetic resistance tech.
+                    </p>
+                    <ul class="space-y-3 mb-8 text-slate-600 font-medium relative z-10">
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-techPurple"></i> Magnetic Resistance Racks</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-techPurple"></i> Kinetic Energy Floors</li>
+                        <li class="flex items-center gap-3"><i data-lucide="check-circle-2" class="w-5 h-5 text-techPurple"></i> Hardcore Isolation Zones</li>
+                    </ul>
+                    <a href="#memberships" class="inline-flex items-center gap-2 text-techPurple hover:text-techBlue font-orbitron font-bold uppercase tracking-wider transition-colors relative z-10 group-hover:gap-3">
+                        Enter Arena <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Memberships Section -->
+    <section id="memberships" class="py-24 bg-white/40 relative border-t border-b border-gray-200 overflow-hidden">
+        <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjEiIGZpbGw9InJnYmEoMCwwLDAsMC4wNSkiLz48L3N2Zz4=')] [mask-image:linear-gradient(to_bottom,white,transparent)]"></div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-orbitron font-bold text-darkText mb-4">ACCESS <span class="text-techPurple">PROTOCOLS</span></h2>
+                <div class="h-1 w-24 bg-techPurple mx-auto rounded-full"></div>
+                <p class="mt-4 text-lightText max-w-2xl mx-auto text-lg font-medium">Universal biometric passes granting access to the facilities.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                <!-- Tier 1 -->
+                <div class="glass-panel p-8 rounded-2xl border border-white hover:shadow-lg transition-all duration-300 reveal reveal-delay-1 hover:-translate-y-2 bg-white/70">
+                    <h3 class="text-2xl font-orbitron text-slate-500 font-bold mb-2">NEO-BASIC</h3>
+                    <div class="flex items-baseline gap-2 mb-6 border-b border-gray-200 pb-6">
+                        <span class="text-4xl font-bold text-darkText">$49</span>
+                        <span class="text-slate-500 font-medium">/ cycle</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-lightText font-medium">
+                        <li class="flex items-center gap-3"><i data-lucide="zap" class="w-5 h-5 text-slate-400"></i> Base Access (1 Hub only)</li>
+                        <li class="flex items-center gap-3"><i data-lucide="zap" class="w-5 h-5 text-slate-400"></i> Standard Equipment</li>
+                        <li class="flex items-center gap-3"><i data-lucide="zap" class="w-5 h-5 text-slate-400"></i> Smart Locker Access</li>
+                        <li class="flex items-center gap-3 opacity-40"><i data-lucide="x" class="w-5 h-5 text-red-400"></i> Recovery Zones</li>
+                    </ul>
+                    <button class="w-full py-3 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-orbitron font-bold rounded-xl uppercase tracking-widest transition-all">Initiate</button>
+                </div>
+
+                <!-- Tier 2 (Highlighted) -->
+                <div class="glass-panel p-10 rounded-2xl border-2 border-techBlue shadow-xl relative transform md:-translate-y-4 reveal reveal-delay-2 bg-white/90">
+                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-techBlue text-white font-bold font-orbitron px-6 py-1.5 text-sm rounded-full uppercase tracking-widest shadow-lg">
+                        Optimal Value
+                    </div>
+                    <h3 class="text-2xl font-orbitron text-techBlue font-bold mb-2">CYBER-PRO</h3>
+                    <div class="flex items-baseline gap-2 mb-6 border-b border-gray-200 pb-6">
+                        <span class="text-5xl font-bold text-darkText">$99</span>
+                        <span class="text-slate-500 font-medium">/ cycle</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-slate-700 font-medium">
+                        <li class="flex items-center gap-3"><i data-lucide="zap" class="w-5 h-5 text-techBlue"></i> Dual Access (FitCure + MuscleX)</li>
+                        <li class="flex items-center gap-3"><i data-lucide="zap" class="w-5 h-5 text-techBlue"></i> All Advanced Equipment</li>
+                        <li class="flex items-center gap-3"><i data-lucide="zap" class="w-5 h-5 text-techBlue"></i> Cryo-Recovery (2x/week)</li>
+                        <li class="flex items-center gap-3"><i data-lucide="zap" class="w-5 h-5 text-techBlue"></i> AI Nutrition Synchronization</li>
+                    </ul>
+                    <button class="w-full btn-modern py-4 px-4 rounded-xl font-bold text-lg">Activate Protocol</button>
+                </div>
+
+                <!-- Tier 3 -->
+                <div class="glass-panel p-8 rounded-2xl border border-white hover:shadow-lg hover:border-techPurple/30 transition-all duration-300 reveal reveal-delay-3 hover:-translate-y-2 bg-white/70">
+                    <h3 class="text-2xl font-orbitron text-techPurple font-bold mb-2">QUANTUM</h3>
+                    <div class="flex items-baseline gap-2 mb-6 border-b border-gray-200 pb-6">
+                        <span class="text-4xl font-bold text-darkText">$189</span>
+                        <span class="text-slate-500 font-medium">/ cycle</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-lightText font-medium">
+                        <li class="flex items-center gap-3"><i data-lucide="zap" class="w-5 h-5 text-techPurple"></i> Infinite Dual Hub Access</li>
+                        <li class="flex items-center gap-3"><i data-lucide="zap" class="w-5 h-5 text-techPurple"></i> Unlimited Bio-Recovery</li>
+                        <li class="flex items-center gap-3"><i data-lucide="zap" class="w-5 h-5 text-techPurple"></i> 1-on-1 Cyborg Trainer</li>
+                        <li class="flex items-center gap-3"><i data-lucide="zap" class="w-5 h-5 text-techPurple"></i> 20% Off Armory Store</li>
+                    </ul>
+                    <button class="w-full py-3 px-4 bg-purple-50 hover:bg-techPurple hover:text-white text-techPurple border border-purple-200 font-orbitron font-bold rounded-xl uppercase tracking-widest transition-all">Go Quantum</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Equipment Store -->
+    <section id="store" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6 reveal">
+                <div>
+                    <h2 class="text-3xl md:text-5xl font-orbitron font-bold text-darkText mb-4">THE <span class="text-techCyan">ARMORY</span></h2>
+                    <div class="h-1 w-24 bg-gradient-to-r from-techCyan to-techBlue rounded-full"></div>
+                    <p class="mt-4 text-lightText max-w-xl text-lg font-medium">Next-gen physical hardware and synthetic supplements delivered to your pod.</p>
+                </div>
+                <button class="flex items-center gap-2 text-sm font-orbitron font-bold text-slate-500 hover:text-techBlue transition-colors group">
+                    View Full Catalog <i data-lucide="external-link" class="w-4 h-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform"></i>
+                </button>
+            </div>
+
+            <!-- Products Grid (8 Items) -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Product 1 -->
+                <div class="glass-panel p-4 rounded-2xl border border-white hover:shadow-xl transition-all group reveal reveal-delay-1 bg-white/80">
+                    <div class="aspect-square bg-gray-100 rounded-xl mb-4 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1586401100295-7a8096fd231a?auto=format&fit=crop&w=500&q=80" alt="Dumbbells" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="flex justify-between items-start mb-2 px-1">
+                        <h4 class="font-bold text-lg text-darkText leading-tight">Neuro-Grip Dumbbells</h4>
+                        <span class="text-techBlue font-orbitron font-bold">$240</span>
+                    </div>
+                    <p class="text-sm text-lightText mb-4 px-1 line-clamp-2">Auto-adjusting weight distribution tech. Synced via Bluetooth.</p>
+                    <button onclick="addToCart('Neuro-Grip Dumbbells', 240)" class="w-full py-2.5 bg-gray-50 hover:bg-techBlue hover:text-white border border-gray-200 hover:border-techBlue rounded-xl font-orbitron font-bold text-sm uppercase tracking-wide transition-all flex items-center justify-center gap-2">
+                        Add to Cart <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Product 2 -->
+                <div class="glass-panel p-4 rounded-2xl border border-white hover:shadow-xl transition-all group reveal reveal-delay-2 bg-white/80">
+                    <div class="aspect-square bg-gray-100 rounded-xl mb-4 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1540497077202-7c8a3999166f?auto=format&fit=crop&w=500&q=80" alt="Treadmill" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="flex justify-between items-start mb-2 px-1">
+                        <h4 class="font-bold text-lg text-darkText leading-tight">Quantum Treadmill X1</h4>
+                        <span class="text-techPurple font-orbitron font-bold">$1,299</span>
+                    </div>
+                    <p class="text-sm text-lightText mb-4 px-1 line-clamp-2">Holographic terrain simulation and zero-impact magnetic belt.</p>
+                    <button onclick="addToCart('Quantum Treadmill X1', 1299)" class="w-full py-2.5 bg-gray-50 hover:bg-techPurple hover:text-white border border-gray-200 hover:border-techPurple rounded-xl font-orbitron font-bold text-sm uppercase tracking-wide transition-all flex items-center justify-center gap-2">
+                        Add to Cart <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Product 3 -->
+                <div class="glass-panel p-4 rounded-2xl border border-white hover:shadow-xl transition-all group reveal reveal-delay-3 bg-white/80">
+                    <div class="aspect-square bg-gray-100 rounded-xl mb-4 relative overflow-hidden">
+                        <div class="absolute top-3 right-3 bg-red-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10 shadow-md">Best Seller</div>
+                        <img src="https://images.unsplash.com/photo-1593095948071-474c5cc2989d?auto=format&fit=crop&w=500&q=80" alt="Protein Powder" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="flex justify-between items-start mb-2 px-1">
+                        <h4 class="font-bold text-lg text-darkText leading-tight">Plasma Whey Isolate</h4>
+                        <span class="text-darkText font-orbitron font-bold">$75</span>
+                    </div>
+                    <p class="text-sm text-lightText mb-4 px-1 line-clamp-2">Nanotech infused protein structures for immediate absorption.</p>
+                    <button onclick="addToCart('Plasma Whey Isolate', 75)" class="w-full py-2.5 bg-gray-50 hover:bg-darkText hover:text-white border border-gray-200 hover:border-darkText rounded-xl font-orbitron font-bold text-sm uppercase tracking-wide transition-all flex items-center justify-center gap-2">
+                        Add to Cart <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Product 4 -->
+                <div class="glass-panel p-4 rounded-2xl border border-white hover:shadow-xl transition-all group reveal reveal-delay-4 bg-white/80">
+                    <div class="aspect-square bg-gray-100 rounded-xl mb-4 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1575311373937-040b8e1fd5b0?auto=format&fit=crop&w=500&q=80" alt="Fitness Tracker" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="flex justify-between items-start mb-2 px-1">
+                        <h4 class="font-bold text-lg text-darkText leading-tight">Bio-Tracker V4</h4>
+                        <span class="text-techBlue font-orbitron font-bold">$150</span>
+                    </div>
+                    <p class="text-sm text-lightText mb-4 px-1 line-clamp-2">Real-time metabolic monitoring and central nervous system sync.</p>
+                    <button onclick="addToCart('Bio-Tracker V4', 150)" class="w-full py-2.5 bg-gray-50 hover:bg-techBlue hover:text-white border border-gray-200 hover:border-techBlue rounded-xl font-orbitron font-bold text-sm uppercase tracking-wide transition-all flex items-center justify-center gap-2">
+                        Add to Cart <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Product 5 -->
+                <div class="glass-panel p-4 rounded-2xl border border-white hover:shadow-xl transition-all group reveal reveal-delay-1 bg-white/80">
+                    <div class="aspect-square bg-gray-100 rounded-xl mb-4 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1514986877028-3a216898d9ba?auto=format&fit=crop&w=500&q=80" alt="Smart Kettlebell" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="flex justify-between items-start mb-2 px-1">
+                        <h4 class="font-bold text-lg text-darkText leading-tight">Kinetic Kettlebell</h4>
+                        <span class="text-techPurple font-orbitron font-bold">$110</span>
+                    </div>
+                    <p class="text-sm text-lightText mb-4 px-1 line-clamp-2">Dynamic fluid core shifts resistance during explosive movements.</p>
+                    <button onclick="addToCart('Kinetic Kettlebell', 110)" class="w-full py-2.5 bg-gray-50 hover:bg-techPurple hover:text-white border border-gray-200 hover:border-techPurple rounded-xl font-orbitron font-bold text-sm uppercase tracking-wide transition-all flex items-center justify-center gap-2">
+                        Add to Cart <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Product 6 -->
+                <div class="glass-panel p-4 rounded-2xl border border-white hover:shadow-xl transition-all group reveal reveal-delay-2 bg-white/80">
+                    <div class="aspect-square bg-gray-100 rounded-xl mb-4 relative overflow-hidden">
+                        <div class="absolute top-3 right-3 bg-blue-500 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10 shadow-md">New</div>
+                        <img src="https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=500&q=80" alt="Recovery Gear" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="flex justify-between items-start mb-2 px-1">
+                        <h4 class="font-bold text-lg text-darkText leading-tight">Aero-Compression Kicks</h4>
+                        <span class="text-techBlue font-orbitron font-bold">$280</span>
+                    </div>
+                    <p class="text-sm text-lightText mb-4 px-1 line-clamp-2">Active pneumatic compression speeds up leg recovery post-workout.</p>
+                    <button onclick="addToCart('Aero-Compression Kicks', 280)" class="w-full py-2.5 bg-gray-50 hover:bg-techBlue hover:text-white border border-gray-200 hover:border-techBlue rounded-xl font-orbitron font-bold text-sm uppercase tracking-wide transition-all flex items-center justify-center gap-2">
+                        Add to Cart <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Product 7 -->
+                <div class="glass-panel p-4 rounded-2xl border border-white hover:shadow-xl transition-all group reveal reveal-delay-3 bg-white/80">
+                    <div class="aspect-square bg-gray-100 rounded-xl mb-4 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1549719386-74dfcbf7dbed?auto=format&fit=crop&w=500&q=80" alt="Boxing Bag" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="flex justify-between items-start mb-2 px-1">
+                        <h4 class="font-bold text-lg text-darkText leading-tight">AI Combat Pillar</h4>
+                        <span class="text-darkText font-orbitron font-bold">$450</span>
+                    </div>
+                    <p class="text-sm text-lightText mb-4 px-1 line-clamp-2">Reactive impact zones with haptic feedback and score tracking.</p>
+                    <button onclick="addToCart('AI Combat Pillar', 450)" class="w-full py-2.5 bg-gray-50 hover:bg-darkText hover:text-white border border-gray-200 hover:border-darkText rounded-xl font-orbitron font-bold text-sm uppercase tracking-wide transition-all flex items-center justify-center gap-2">
+                        Add to Cart <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+                <!-- Product 8 -->
+                <div class="glass-panel p-4 rounded-2xl border border-white hover:shadow-xl transition-all group reveal reveal-delay-4 bg-white/80">
+                    <div class="aspect-square bg-gray-100 rounded-xl mb-4 relative overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1622484211148-71032b70f055?auto=format&fit=crop&w=500&q=80" alt="Pre-Workout" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="flex justify-between items-start mb-2 px-1">
+                        <h4 class="font-bold text-lg text-darkText leading-tight">Neural Ignition Matrix</h4>
+                        <span class="text-techBlue font-orbitron font-bold">$55</span>
+                    </div>
+                    <p class="text-sm text-lightText mb-4 px-1 line-clamp-2">Nootropic pre-workout for laser focus and sustained clean energy.</p>
+                    <button onclick="addToCart('Neural Ignition Matrix', 55)" class="w-full py-2.5 bg-gray-50 hover:bg-techBlue hover:text-white border border-gray-200 hover:border-techBlue rounded-xl font-orbitron font-bold text-sm uppercase tracking-wide transition-all flex items-center justify-center gap-2">
+                        Add to Cart <i data-lucide="shopping-cart" class="w-4 h-4"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Founder Section -->
+    <section id="founder" class="py-24 bg-white relative border-t border-gray-200">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="glass-panel rounded-3xl p-8 md:p-12 border border-gray-100 flex flex-col md:flex-row items-center gap-10 shadow-xl bg-gradient-to-br from-white to-blue-50">
+                <div class="w-40 h-40 md:w-56 md:h-56 rounded-full overflow-hidden border-4 border-white shadow-2xl flex-shrink-0 bg-gray-100 flex items-center justify-center relative">
+                    <div class="absolute inset-0 bg-gradient-to-tr from-techBlue/20 to-transparent"></div>
+                    <i data-lucide="user" class="w-20 h-20 text-slate-400"></i>
+                </div>
+                <div>
+                    <h3 class="text-sm text-techBlue font-orbitron font-bold uppercase tracking-widest mb-2">Architect of the Nexus</h3>
+                    <h2 class="text-3xl md:text-5xl font-orbitron font-black text-darkText mb-6">SHAYAN SHAW</h2>
+                    <p class="text-slate-600 text-lg leading-relaxed mb-6 font-medium">
+                        "I didn't want to build just another place to lift weights. I envisioned a complete physical upgrade protocol. FitCure and MuscleX are two sides of the same coin—recovery and power, human capability merged with technological advancement. Welcome to the new clinical era."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <a href="#" class="w-12 h-12 rounded-full bg-white shadow-sm border border-gray-200 flex items-center justify-center text-slate-500 hover:bg-techBlue hover:text-white hover:border-techBlue transition-all hover:-translate-y-1">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-white shadow-sm border border-gray-200 flex items-center justify-center text-slate-500 hover:bg-techBlue hover:text-white hover:border-techBlue transition-all hover:-translate-y-1">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 rounded-full bg-white shadow-sm border border-gray-200 flex items-center justify-center text-slate-500 hover:bg-techBlue hover:text-white hover:border-techBlue transition-all hover:-translate-y-1">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 pt-16 pb-8 text-slate-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-10 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <i data-lucide="hexagon" class="text-techBlue h-6 w-6"></i>
+                        <span class="font-orbitron font-bold text-xl tracking-wider text-white">S.SHAW <span class="text-techBlue">NEXUS</span></span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-6 max-w-sm leading-relaxed">
+                        Operating at the intersection of human biology and cybernetic enhancement. Upgrading physical hardware since 2026.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-orbitron font-bold text-white mb-4 uppercase tracking-wider">Quick Links</h4>
+                    <ul class="space-y-3 text-slate-400 text-sm font-medium">
+                        <li><a href="#gyms" class="hover:text-techBlue transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Hub Locations</a></li>
+                        <li><a href="#memberships" class="hover:text-techBlue transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Access Protocols</a></li>
+                        <li><a href="#store" class="hover:text-techBlue transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Armory Store</a></li>
+                        <li><a href="#" class="hover:text-techBlue transition-colors flex items-center gap-2"><i data-lucide="chevron-right" class="w-3 h-3"></i> Terms of Upgrade</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-orbitron font-bold text-white mb-4 uppercase tracking-wider">Comm Link</h4>
+                    <ul class="space-y-3 text-slate-400 text-sm font-medium">
+                        <li class="flex items-center gap-3"><div class="w-8 h-8 rounded bg-white/10 flex items-center justify-center"><i data-lucide="map-pin" class="w-4 h-4 text-techBlue"></i></div> Cyber-District 9, Neo-City</li>
+                        <li class="flex items-center gap-3"><div class="w-8 h-8 rounded bg-white/10 flex items-center justify-center"><i data-lucide="mail" class="w-4 h-4 text-techBlue"></i></div> connect@sshaw.nexus</li>
+                        <li class="flex items-center gap-3"><div class="w-8 h-8 rounded bg-white/10 flex items-center justify-center"><i data-lucide="phone" class="w-4 h-4 text-techBlue"></i></div> +1 (800) UPG-RADE</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-white/10 pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-slate-500 font-medium">
+                <p>&copy; 2026 S.Shaw Nexus. All rights reserved. FitCure & MuscleX are registered trademarks.</p>
+                <div class="mt-4 md:mt-0 flex gap-4 bg-black/30 px-4 py-2 rounded-full">
+                    <span class="flex items-center gap-2">System Status: <span class="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span> <span class="text-green-400">OPTIMAL</span></span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-3 pointer-events-none"></div>
+
+    <!-- Scripts -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Initial Loader Logic
+        window.addEventListener('load', () => {
+            const loaderBar = document.getElementById('loader-bar');
+            const loaderScreen = document.getElementById('loader-screen');
+            
+            // Animate progress bar
+            setTimeout(() => { loaderBar.style.width = '100%'; loaderBar.style.transition = 'width 0.8s ease-out'; }, 100);
+            
+            // Hide loader screen after progress
+            setTimeout(() => {
+                loaderScreen.style.opacity = '0';
+                setTimeout(() => { loaderScreen.style.visibility = 'hidden'; }, 800);
+            }, 1000);
+        });
+
+        // Scroll Reveal Animation via Intersection Observer
+        const revealElements = document.querySelectorAll('.reveal');
+        
+        const revealOptions = {
+            threshold: 0.15,
+            rootMargin: "0px 0px -50px 0px"
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target); // Unobserve to animate only once
+                }
+            });
+        }, revealOptions);
+
+        revealElements.forEach(el => revealObserver.observe(el));
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-white/95', 'shadow-md');
+                nav.classList.remove('glass-nav');
+            } else {
+                nav.classList.remove('bg-white/95', 'shadow-md');
+                nav.classList.add('glass-nav');
+            }
+        });
+
+        // Mobile Menu Toggle
+        let isMobileMenuOpen = false;
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            isMobileMenuOpen = !isMobileMenuOpen;
+            
+            if (isMobileMenuOpen) {
+                menu.classList.remove('hidden');
+                icon.innerHTML = '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'; 
+            } else {
+                menu.classList.add('hidden');
+                icon.innerHTML = '<line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/>';
+            }
+        }
+
+        // Shopping Cart Logic
+        let cartItemCount = 0;
+        
+        function addToCart(productName, price) {
+            cartItemCount++;
+            const cartBadge = document.getElementById('cart-count');
+            cartBadge.innerText = cartItemCount;
+            
+            // Simple bounce animation on cart icon
+            cartBadge.parentElement.classList.add('scale-125');
+            setTimeout(() => cartBadge.parentElement.classList.remove('scale-125'), 200);
+
+            showToast(`Added [${productName}] to payload.`, 'success');
+        }
+
+        function toggleCartModal() {
+            if(cartItemCount === 0) {
+                showToast('Armory cart is currently empty.', 'info');
+            } else {
+                showToast(`Accessing cart... ${cartItemCount} items ready for checkout.`, 'info');
+            }
+        }
+
+        // Custom Toast Notification System
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            
+            const toast = document.createElement('div');
+            toast.className = `glass-panel px-4 py-3 rounded-xl border-l-4 ${type === 'success' ? 'border-techBlue' : 'border-techPurple'} bg-white text-darkText text-sm font-orbitron font-bold tracking-wide flex items-center gap-3 toast-enter shadow-xl backdrop-blur-md max-w-sm`;
+            
+            const icon = type === 'success' 
+                ? `<svg class="w-5 h-5 text-techBlue" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>`
+                : `<svg class="w-5 h-5 text-techPurple" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>`;
+
+            toast.innerHTML = `
+                ${icon}
+                <div class="flex-1">${message}</div>
+            `;
+            
+            container.appendChild(toast);
+
+            // Remove toast after 3 seconds
+            setTimeout(() => {
+                toast.style.transition = 'all 0.4s cubic-bezier(0.4, 0, 0.2, 1)';
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    if (container.contains(toast)) {
+                        container.removeChild(toast);
+                    }
+                }, 400);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
